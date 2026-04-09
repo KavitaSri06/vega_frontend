@@ -9,21 +9,23 @@ import { AnimatedNoise } from "@/components/animated-noise"
 import { HighlightText } from "@/components/highlight-text"
 
 const phases = [
-  { num: "01", title: "AUTH", desc: "Logs in as every user role" },
-  { num: "02", title: "CRAWL", desc: "Discovers every endpoint via headless browser" },
-  { num: "03", title: "HYPOTHESIS", desc: "AI generates targeted attack theories" },
-  { num: "04", title: "ATTACK", desc: "Executes real HTTP exploit attempts" },
-  { num: "05", title: "ANALYZE", desc: "LLM confirms actual vulnerabilities" },
-  { num: "06", title: "REPORT", desc: "Delivers narrative + severity + evidence" }
+  { num: "01", title: "CRAWLER", desc: "Headless Playwright browser intercepts DOM traffic, extracts forms, brute-forces admin APIs, and rips endpoint traces from .js bundles" },
+  { num: "02", title: "CRAWLER INSIGHT", desc: "Discovered endpoints are parsed, parameterized, and structured into an AppMap — HTTP footprints ready for LLM analysis" },
+  { num: "03", title: "HYPOTHESIS", desc: "LLM reviews the AppMap and generates context-aware attack theories — building targeted payloads from endpoint parameter structure, not blind fuzzing" },
+  { num: "04", title: "EXECUTE", desc: "Request engine fires chained HTTP exploits; output from each step auto-injects into the next payload via chain_builder" },
+  { num: "05", title: "ANALYZE", desc: "LLM reviews raw HTTP response bodies — confirms vulns via reflection analysis and byte-length differentials" },
+  { num: "06", title: "FP REDUCER", desc: "LLM cross-validates analyzer predictions against response differentials — filters noise, only structurally confirmed vulns surface" },
+  { num: "07", title: "NARRATOR", desc: "Transforms confirmed exploits into plain-English attacker narratives — exactly how a threat actor would breach the system" },
+  { num: "08", title: "RISK SCORER", desc: "CVSS-style classification assigns Critical / High / Medium / Low severity with full evidence chain to every confirmed VulnReport" }
 ]
 
 const features = [
-  { title: "LangGraph Agent Loop", desc: "Stateful multi-step reasoning across attack phases" },
-  { title: "False Positive Reduction", desc: "LLM filters noise, only real vulns surface" },
-  { title: "Multi-Role RBAC Testing", desc: "Tests endpoints across every authenticated role" },
-  { title: "Exploit Chain Narratives", desc: "Plain-English attacker story for every finding" },
-  { title: "Live SSE Stream", desc: "Watch the agent think in real time" },
-  { title: "Severity Classification", desc: "Critical / High / Medium / Low with evidence" }
+  { title: "Contextual Payload Generation", desc: "LLM reads endpoint structure and builds targeted payloads — not wordlists" },
+  { title: "Chained Exploit Engine", desc: "Findings from Step N auto-inject into Step N+1 via chain_builder — multi-hop attacks, automated" },
+  { title: "Multi-Role RBAC Testing", desc: "Parallel sessions across every user role — forced browsing and privilege escalation caught automatically" },
+  { title: "False Positive Elimination", desc: "Every finding cross-validated by LLM against HTTP response differentials before surfacing" },
+  { title: "Live Agent Transparency", desc: "SSE stream exposes every agent decision — hypotheses, payloads, and verdicts in real time" },
+  { title: "Narrative-Grade Reports", desc: "Not CVE IDs. Full attacker stories — what broke, how, and exactly what an adversary would do next" }
 ]
 
 function FadeUp({ children, delay = 0 }: { children: React.ReactNode, delay?: number }) {
@@ -108,7 +110,7 @@ export default function MarketingPage() {
             
             <FadeUp delay={0.2}>
               <div className="flex gap-2 justify-center text-sm md:text-base font-mono text-muted-foreground uppercase mb-6 border-b border-accent/30 pb-2">
-                <ScrambleText text="// AI-POWERED VULN SCANNER" duration={1.2} delayMs={500} />
+                <ScrambleText text="AI-powered security testing" duration={1.2} delayMs={500} />
               </div>
             </FadeUp>
             
@@ -120,17 +122,17 @@ export default function MarketingPage() {
             
             <FadeUp delay={0.5}>
               <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto font-light mt-6">
-                VEGA <HighlightText parallaxSpeed={0.1}>autonomously</HighlightText> crawls, attacks, and analyzes your web app using an AI agent loop — delivering real exploit chains, not scanner noise.
+                VEGA scans your website, finds vulnerabilities, and shows how they can be exploited — with clear insights and simple reports.
               </p>
             </FadeUp>
             
             <FadeUp delay={0.7}>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10 font-mono text-sm tracking-widest w-full">
                 <Link href="/scan" className="w-full sm:w-auto bg-accent text-white px-8 py-4 hover:bg-white hover:text-black transition-all font-bold text-center border border-accent hover:border-white shadow-[0_0_20px_rgba(59,130,246,0.3)] hover:shadow-none">
-                  START A SCAN →
+                  Start Scan →
                 </Link>
                 <Link href="/report" className="w-full sm:w-auto px-8 py-4 text-muted-foreground hover:text-white transition-all text-center border border-transparent hover:border-border">
-                  VIEW SAMPLE REPORT →
+                  View Report →
                 </Link>
               </div>
             </FadeUp>
@@ -142,10 +144,10 @@ export default function MarketingPage() {
         <div className="container mx-auto px-6 md:px-12">
           <FadeUp>
             <div className="font-mono text-xs text-muted-foreground mb-4 uppercase tracking-widest">// UNDER THE HOOD</div>
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-16">A six-phase autonomous attack pipeline.</h2>
+            <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-16">An eight-phase LLM-powered attack pipeline.</h2>
           </FadeUp>
 
-          <div className="grid grid-cols-1 md:grid-cols-6 gap-0 border border-border md:rounded-lg overflow-hidden group">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-0 border border-border md:rounded-lg overflow-hidden group">
             {phases.map((phase, i) => (
               <FadeUp key={phase.num} delay={0.1 * i}>
                 <div className="relative border-b md:border-b-0 md:border-r border-border p-6 md:p-8 h-full bg-surface transition-all duration-300 hover:bg-white/5 hover:scale-105 hover:z-10 group-hover:opacity-50 hover:!opacity-100 flex flex-col gap-4">
@@ -164,8 +166,8 @@ export default function MarketingPage() {
         <div className="container mx-auto px-6 md:px-12">
           <FadeUp>
             <div className="flex flex-col items-center text-center">
-              <div className="font-mono text-xs text-muted-foreground mb-4 uppercase tracking-widest">// CAPABILITIES</div>
-              <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-16 max-w-2xl">Not a scanner. <br/><span className="text-accent">An AI agent.</span></h2>
+              <div className="font-mono text-xs text-muted-foreground mb-4 uppercase tracking-widest">// WHAT MAKES VEGA DIFFERENT</div>
+              <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-16 max-w-2xl">Built to attack.<br/><span className="text-accent">Not just scan.</span></h2>
             </div>
           </FadeUp>
 
@@ -257,7 +259,7 @@ Duration: 104ms
             SCAN YOUR APP NOW →
           </Link>
           <div className="mt-16 text-xs text-muted-foreground font-mono opacity-50 tracking-widest">
-            // Built at hackathon speed. Powered by LangGraph + Groq + Playwright.
+            // Built at hackathon speed. Powered by LangGraph + LLaMA 3.3 via Groq + Playwright + HTTPX + FastAPI.
           </div>
         </FadeUp>
       </section>
